@@ -5,9 +5,8 @@ global.ContentService = {
   createTextOutput: (variable) => variable,
 };
 
-function getTodaysDate(hours) {
-  return new Date(new Date(Date.now()).setHours(hours));
-}
+// Training start hour by weekday offset (1 = Monday ... 7 = Sunday)
+const TRAINING_START_HOURS = { 1: 19, 2: 18, 4: 18, 6: 10, 7: 10 };
 
 describe("`/gast` command", function () {
   it("should return Monday when being in #training-montag channel", function () {
@@ -41,7 +40,7 @@ describe("`/gast` command", function () {
     let nextWeeksSaturday = getThisWeeksDay(true, 1);
     let returnValue = addGuest(e);
 
-    if (thisWeeksMonday <= getTodaysDate(19)) {
+    if (thisWeeksMonday <= new Date()) {
       console.log("Expect next weeks Monday");
       assert.strictEqual(
         returnValue[0],
@@ -86,7 +85,7 @@ describe("`/gast` command", function () {
     let nextWeeksTuesday = getThisWeeksDay(true, 2);
     let returnValue = addGuest(requestData);
 
-    if (thisWeeksTuesday <= getTodaysDate(18)) {
+    if (thisWeeksTuesday <= new Date()) {
       console.log("Expect next weeks Tuesday");
       assert.strictEqual(
         returnValue[0],
@@ -132,8 +131,6 @@ describe("`/gast` command", function () {
     let nextWeeksThursday = getThisWeeksDay(true, 4);
     let returnValue = addGuest(e);
 
-    thisWeeksThursday.setHours(18, 0, 0, 0);
-    nextWeeksThursday.setHours(18, 0, 0, 0);
     if (thisWeeksThursday <= new Date()) {
       console.log("Expect next weeks Thursday");
       assert.strictEqual(
@@ -181,7 +178,7 @@ describe("`/gast` command", function () {
     let nextWeeksSaturday = getThisWeeksDay(true, 6);
     let returnValue = addGuest(e);
 
-    if (thisWeeksSaturday <= getTodaysDate(18)) {
+    if (thisWeeksSaturday <= new Date()) {
       console.log("Expect next weeks Saturday");
       assert.strictEqual(
         returnValue[0],
@@ -227,7 +224,7 @@ describe("`/gast` command", function () {
     let nextWeeksSaturday = getThisWeeksDay(true, 7);
     let returnValue = addGuest(e);
 
-    if (thisWeeksSaturday <= getTodaysDate(18)) {
+    if (thisWeeksSaturday <= new Date()) {
       console.log("Expect next weeks Saturday");
       assert.strictEqual(
         returnValue[0],
@@ -273,7 +270,7 @@ describe("`/gast` command", function () {
     let nextWeeksTuesday = getThisWeeksDay(true, 2);
     let returnValue = addGuest(requestData);
 
-    if (thisWeeksTuesday <= getTodaysDate(18)) {
+    if (thisWeeksTuesday <= new Date()) {
       console.log("Expect next weeks Tuesday");
       assert.strictEqual(
         returnValue[0],
@@ -301,6 +298,7 @@ function getThisWeeksDay(plusOneWeek, dayConstant) {
   const today = date.getDate();
   const dayOfTheWeek = date.getDay();
   let newDate = new Date(date.setDate(today - dayOfTheWeek + dayConstant));
+  newDate.setHours(TRAINING_START_HOURS[dayConstant], 0, 0, 0);
 
   if (!plusOneWeek) {
     return newDate;
