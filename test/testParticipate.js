@@ -209,7 +209,9 @@ describe("`/dabei` command", function () {
     let nextWeeksThursday = getThisWeeksDay(true, THURSDAY_TIME_DIFF);
     let returnValue = participate(e);
 
-    if (thisWeeksThursday <= getTodaysDate(18)) {
+    thisWeeksThursday.setHours(18, 0, 0, 0);
+    nextWeeksThursday.setHours(18, 0, 0, 0);
+    if (thisWeeksThursday <= new Date()) {
       console.log("Expect next weeks Thursday");
       assert.strictEqual(
         returnValue[0],

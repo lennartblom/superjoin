@@ -132,7 +132,9 @@ describe("`/gast` command", function () {
     let nextWeeksThursday = getThisWeeksDay(true, 4);
     let returnValue = addGuest(e);
 
-    if (thisWeeksThursday <= getTodaysDate(18)) {
+    thisWeeksThursday.setHours(18, 0, 0, 0);
+    nextWeeksThursday.setHours(18, 0, 0, 0);
+    if (thisWeeksThursday <= new Date()) {
       console.log("Expect next weeks Thursday");
       assert.strictEqual(
         returnValue[0],
